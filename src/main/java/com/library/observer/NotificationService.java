@@ -1,0 +1,18 @@
+package main.java.com.library.observer;
+
+import java.util.*;
+
+public class NotificationService implements Subject {
+
+    private List<Observer> observers = new ArrayList<>();
+
+    public void addObserver(Observer o) {
+        observers.add(o);
+    }
+
+    public void notifyObservers(String message) {
+        for (Observer o : observers) {
+            o.update(message);
+        }
+    }
+}
